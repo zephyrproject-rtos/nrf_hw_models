@@ -219,6 +219,7 @@ void hw_irq_ctrl_clear_all_irqs(unsigned int inst)
 void hw_irq_ctrl_disable_irq(unsigned int inst, unsigned int irq)
 {
   nhw_intctrl_st[inst].irq_mask[irq/64] &= ~((uint64_t)1<<(irq%64));
+  nhw_intctrl_st[inst].irq_status[irq/64] &= ~((uint64_t)1<<(irq%64));
 }
 
 /*
